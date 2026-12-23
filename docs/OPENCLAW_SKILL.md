@@ -1,6 +1,6 @@
-# Girnt Skill Specification for OpenClaw & MCP Agents
+# BRINX Skill Specification for OpenClaw & MCP Agents
 
-Girnt provides an external computational layer for autonomous trading research agents. Agents never need to interact with the graphical interface.
+BRINX provides an external computational layer for autonomous trading research agents. Agents never need to interact with the graphical interface.
 
 ## 1. Authentication & Budget Isolation
 
@@ -25,7 +25,7 @@ Add the Girnt MCP bridge to your MCP client or OpenClaw runtime configuration:
       "command": "node",
       "args": ["./packages/sdk/mcp-server.mjs"],
       "env": {
-        "GIRNT_API_URL": "https://your-girnt-worker.workers.dev",
+        "GIRNT_API_URL": "https://brinx.lol",
         "GIRNT_API_KEY": "gk_live_replace_with_your_scoped_key"
       }
     }

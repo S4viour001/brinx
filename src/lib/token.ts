@@ -1,15 +1,13 @@
-export const TOKEN_PROJECT_NAME = "Girnt";
-export const TOKEN_TICKER = "$GRNT";
-export const TOKEN_SYMBOL = "GRNT";
+export const TOKEN_PROJECT_NAME = "BRINX";
+export const TOKEN_TICKER = "$BRNX";
+export const TOKEN_SYMBOL = "BRNX";
 export const TOKEN_DECIMALS = 18;
 export const TOKEN_CHAIN_ID = 4663;
 export const TOKEN_CHAIN_NAME = "Robinhood Chain";
 export const LAUNCHPAD_BASE_URL = "https://ponsfamily.com/launchpad/";
 export const EXPLORER_TOKEN_BASE_URL = "https://robinhoodchain.blockscout.com/token/";
 
-// GIRNT_TOKEN_CA_START
-export const TOKEN_CA: string = "0x5da02dc452ec690b6f96e14acc84f754c25fd97f";
-// GIRNT_TOKEN_CA_END
+export const TOKEN_CA: string = "";
 
 export type HolderTierId = "observer" | "researcher" | "strategist" | "autonomous_desk";
 
@@ -36,7 +34,7 @@ export const GRNT_HOLDER_TIERS: HolderTierSpec[] = [
     id: "observer",
     name: "Observer",
     minTokens: 0,
-    minFormatted: "0 GRNT",
+    minFormatted: "0 BRNX",
     discountPct: 0,
     dailyRunsLimit: 5,
     dailyRunsLabel: "5 / day",
@@ -53,7 +51,7 @@ export const GRNT_HOLDER_TIERS: HolderTierSpec[] = [
     id: "researcher",
     name: "Researcher",
     minTokens: 250_000,
-    minFormatted: "250,000 GRNT",
+    minFormatted: "250,000 BRNX",
     discountPct: 25,
     dailyRunsLimit: 25,
     dailyRunsLabel: "25 / day",
@@ -70,7 +68,7 @@ export const GRNT_HOLDER_TIERS: HolderTierSpec[] = [
     id: "strategist",
     name: "Strategist",
     minTokens: 1_000_000,
-    minFormatted: "1,000,000 GRNT",
+    minFormatted: "1,000,000 BRNX",
     discountPct: 50,
     dailyRunsLimit: 100,
     dailyRunsLabel: "100 / day",
@@ -87,7 +85,7 @@ export const GRNT_HOLDER_TIERS: HolderTierSpec[] = [
     id: "autonomous_desk",
     name: "Autonomous Desk",
     minTokens: 5_000_000,
-    minFormatted: "5,000,000 GRNT",
+    minFormatted: "5,000,000 BRNX",
     discountPct: 100,
     dailyRunsLimit: null,
     dailyRunsLabel: "Unlimited",
@@ -124,24 +122,24 @@ export function resolveHolderTier(balanceGrnt: number): {
     tier,
     nextTier: next
       ? {
-          id: next.id,
-          name: next.name,
-          minTokens: next.minTokens,
-          tokensNeeded: Math.max(0, Math.ceil(next.minTokens - safeBal)),
-        }
+        id: next.id,
+        name: next.name,
+        minTokens: next.minTokens,
+        tokensNeeded: Math.max(0, Math.ceil(next.minTokens - safeBal)),
+      }
       : null,
   };
 }
 
 export function formatGrntCompact(amount: number): string {
-  if (!Number.isFinite(amount) || amount <= 0) return "0 GRNT";
+  if (!Number.isFinite(amount) || amount <= 0) return "0 BRNX";
   if (amount >= 1_000_000) {
-    return `${(amount / 1_000_000).toFixed(amount % 1_000_000 === 0 ? 0 : 2)}M GRNT`;
+    return `${(amount / 1_000_000).toFixed(amount % 1_000_000 === 0 ? 0 : 2)}M BRNX`;
   }
   if (amount >= 1_000) {
-    return `${(amount / 1_000).toFixed(amount % 1_000 === 0 ? 0 : 1)}K GRNT`;
+    return `${(amount / 1_000).toFixed(amount % 1_000 === 0 ? 0 : 1)}K BRNX`;
   }
-  return `${Math.floor(amount).toLocaleString("en-US")} GRNT`;
+  return `${Math.floor(amount).toLocaleString("en-US")} BRNX`;
 }
 
 declare global {
@@ -162,10 +160,14 @@ export function isValidTokenCa(value: string | null | undefined): value is strin
 }
 
 export function getActiveTokenCa(): string {
+  // Only return a valid configured BRNX address from window global
+  // Never fall back to any hardcoded default
+  // window.__GIRNT_TOKEN__ is populated by the brinx-token-config script at BRNX launch
   if (typeof window !== "undefined" && isValidTokenCa(window.__GIRNT_TOKEN__?.ca)) {
     return window.__GIRNT_TOKEN__!.ca!.trim();
   }
-  return isValidTokenCa(TOKEN_CA) ? TOKEN_CA.trim() : "";
+  // Return empty string if no valid configuration (launches "Launching soon" state)
+  return "";
 }
 
 export function getBuyOnPonsUrl(ca = getActiveTokenCa()): string {

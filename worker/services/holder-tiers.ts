@@ -1,6 +1,5 @@
 import {
   GRNT_HOLDER_TIERS,
-  TOKEN_CA,
   TOKEN_CHAIN_ID,
   TOKEN_DECIMALS,
   resolveHolderTier,
@@ -23,11 +22,13 @@ export function clearHolderBalanceCacheForTests(): void {
 }
 
 function getActiveGrntContract(env: WorkerEnv): string {
+  // Only return a valid configured BRNX address from environment
+  // Never fall back to any hardcoded default (removed old TOKEN_CA fallback)
   const fromEnv = env.TOKEN_CA?.trim();
   if (fromEnv && /^0x[a-fA-F0-9]{40}$/.test(fromEnv)) {
     return fromEnv;
   }
-  return TOKEN_CA;
+  return "";
 }
 
 function weiToTokenFloat(wei: bigint, decimals = TOKEN_DECIMALS): number {
@@ -196,7 +197,7 @@ export async function getWalletHolderStatus(params: {
       chainId: TOKEN_CHAIN_ID,
       balanceRaw: "0",
       balanceGrnt: 0,
-      balanceFormatted: "0 GRNT",
+      balanceFormatted: "0 BRNX",
       tier: resolved.tier,
       nextTier: resolved.nextTier,
       dailyRunsUsed: 0,
@@ -226,7 +227,7 @@ export async function getWalletHolderStatus(params: {
     chainId: TOKEN_CHAIN_ID,
     balanceRaw: rawWei,
     balanceGrnt,
-    balanceFormatted: `${Math.floor(balanceGrnt).toLocaleString("en-US")} GRNT`,
+    balanceFormatted: `${Math.floor(balanceGrnt).toLocaleString("en-US")} BRNX`,
     tier,
     nextTier,
     dailyRunsUsed,
@@ -317,7 +318,7 @@ export async function checkWorkloadTierAllowance(params: {
     holderStatus.dailyRunsUsed >= tier.dailyRunsLimit
   ) {
     const upgradeHint = holderStatus.nextTier
-      ? ` Hold ${holderStatus.nextTier.minTokens.toLocaleString("en-US")} GRNT to unlock ${holderStatus.nextTier.name} tier.`
+      ? ` Hold ${holderStatus.nextTier.minTokens.toLocaleString("en-US")} BRNX to unlock ${holderStatus.nextTier.name} tier.`
       : "";
     return {
       allowed: false,

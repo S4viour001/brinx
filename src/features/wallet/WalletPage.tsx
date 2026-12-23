@@ -251,7 +251,7 @@ export function WalletPage() {
               <div className="space-y-1 max-w-md">
                 <div className="text-sm font-semibold">No EVM wallet connected</div>
                 <p className="text-xs text-[#657187]">
-                  Connect MetaMask, Rabby, or any WalletConnect-compatible wallet. Girnt never requests private keys, seed phrases, or open-ended token custody.
+                  Connect MetaMask, Rabby, or any WalletConnect-compatible wallet. BRINX never requests private keys, seed phrases, or open-ended token custody.
                 </p>
               </div>
               <WalletAuthControl />

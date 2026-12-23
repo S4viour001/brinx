@@ -144,7 +144,7 @@ export function OverviewPage() {
         <section className="bg-white border border-[#E4E9F2] rounded-[4px] p-5 sm:p-6">
           <div className="flex items-center gap-2 text-xs font-mono text-[#2449F5]">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Girnt Research Dispatcher</span>
+            <span>BRINX Research Dispatcher</span>
           </div>
           <h1 className="mt-2 text-[clamp(28px,3.2vw,44px)] font-light tracking-[-0.04em] leading-[1.05] text-[#10172B]">
             What would you like to test?

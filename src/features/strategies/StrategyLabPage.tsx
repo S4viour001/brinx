@@ -198,7 +198,7 @@ export function StrategyLabPage({
       setActiveStrategy(res.strategy, null);
       setStrategyHash(res.definitionHash);
       setAiRationale(res.rationale);
-      setStatusMessage("Validated StrategyDefinition synthesized by Girnt Intelligence.");
+      setStatusMessage("Validated StrategyDefinition synthesized by BRINX Intelligence.");
     } catch (err) {
       setErrorMessage(
         err instanceof Error
@@ -341,7 +341,7 @@ export function StrategyLabPage({
         ================================================================ */}
         <div className="xl:col-span-5 space-y-5">
           <Panel
-            title="1. Hypothesis & Girnt Intelligence"
+            title="1. Hypothesis & BRINX Intelligence"
             subtitle="Convert natural language into a validated StrategyDefinition"
           >
             <textarea
@@ -745,7 +745,7 @@ export function StrategyLabPage({
           </Panel>
 
           {aiRationale && (
-            <Panel title="Girnt Intelligence Rationale">
+            <Panel title="BRINX Intelligence Rationale">
               <p className="text-xs text-[#10172B] leading-relaxed">{aiRationale}</p>
             </Panel>
           )}

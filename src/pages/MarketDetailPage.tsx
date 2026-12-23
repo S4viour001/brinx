@@ -302,7 +302,7 @@ export function MarketDetailPage() {
 
               <div className="lg:col-span-4 space-y-6">
                 <Panel
-                  title="Girnt Intelligence Asset Brief"
+                  title="BRINX Intelligence Asset Brief"
                   subtitle="Grounded analysis over verified quote & bar telemetry"
                 >
                   <Button

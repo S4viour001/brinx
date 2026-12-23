@@ -8,7 +8,7 @@ import { TrajectoryHeroCanvas } from "@/components/landing/TrajectoryHeroCanvas"
 import { PublicFooter, PublicNavbar } from "@/components/layout/PublicShell";
 import { HeroTokenSlot } from "@/components/token/TokenContractBar";
 import { EquityCurveChart } from "@/components/charts/EquityCurveChart";
-import { GIRNT_MARK_PATH } from "@/components/brand/GirntLogo";
+import { BRINX_MARK_PATH } from "@/components/brand/GirntLogo";
 import { DecodeText, Reveal, SectionIndex, StatusDot } from "@/components/ui/Editorial";
 import { apiFetch, trackProductEvent } from "@/lib/api";
 import { formatSignedPct } from "@/lib/format";
@@ -492,7 +492,7 @@ export function LandingPage() {
           viewBox="0 0 1000 1000"
           className="hidden lg:block pointer-events-none absolute -left-[17vw] bottom-[-6vw] w-[38vw] h-auto"
         >
-          <path d={GIRNT_MARK_PATH} fill="none" stroke="#91D5FF" strokeOpacity="0.7" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <path d={BRINX_MARK_PATH} fill="none" stroke="#91D5FF" strokeOpacity="0.7" strokeWidth="1" vectorEffect="non-scaling-stroke" />
         </svg>
 
         <div className={`relative ${CONTAINER} py-28 lg:py-36`}>
@@ -503,7 +503,7 @@ export function LandingPage() {
             <div className="col-span-12 lg:col-span-9">
               <h2 className={`${H2} max-w-[820px]`}>Compute without hardware complexity.</h2>
               <p className="mt-7 text-[17px] font-light leading-[1.6] text-[#657187] max-w-[620px]">
-                Access an integrated computational environment for financial research, AI inference and quantitative experiments. Girnt manages the underlying execution layer.
+                Access an integrated computational environment for financial research, AI inference and quantitative experiments. BRINX manages the underlying execution layer.
               </p>
             </div>
           </Reveal>
@@ -578,7 +578,7 @@ export function LandingPage() {
               {[
                 {
                   title: "Describe",
-                  desc: "Write the idea in plain language. Girnt Intelligence turns it into a validated strategy schema.",
+                  desc: "Write the idea in plain language. BRINX Intelligence turns it into a validated strategy schema.",
                   visual: (
                     <div className="text-[12px] font-mono leading-relaxed text-[#10172B] bg-white ring-1 ring-[#E7EBF3] rounded-[4px] p-4">
                       <p>
@@ -705,7 +705,7 @@ exit    next_open`}
                     `import requests
 
 resp = requests.post(
-    "https://girnt.com/api/v1/simulations",
+    "https://brinx.lol/api/v1/simulations",
     headers={
         "X-API-Key": "gk_live_your_scoped_agent_key",
         "Idempotency-Key": "agent-run-2026-12-17-001",
@@ -724,7 +724,7 @@ resp = requests.post(
 result = resp.json()["data"]["result"]["simulation"]
 print("95% VaR loss:", result["var95LossPct"], "%")`}
                   {codeTab === "curl" &&
-                    `curl -X POST https://girnt.com/api/v1/compute/jobs \\
+                    `curl -X POST https://brinx.lol/api/v1/compute/jobs \\
   -H "Content-Type: application/json" \\
   -H "X-API-Key: gk_live_your_scoped_agent_key" \\
   -H "Idempotency-Key: job-btc-ema-01" \\
@@ -948,7 +948,7 @@ print("95% VaR loss:", result["var95LossPct"], "%")`}
                 onClick={() => trackProductEvent("launch_app_clicked", { source: "final_cta" })}
                 className="group h-12 pl-5 pr-4 bg-[#2449F5] text-[#F4F8FF] hover:bg-[#1D3DE0] text-[14px] font-medium inline-flex items-center gap-6 rounded-[3px] transition-colors"
               >
-                <span>Launch Girnt</span>
+                <span>Launch BRINX</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link

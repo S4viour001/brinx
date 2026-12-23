@@ -171,7 +171,7 @@ export function AppWorkspaceShell({
     <div className="flex flex-col h-full justify-between bg-[#FBFCFE] border-r border-[#EEF1F7] w-[232px] shrink-0">
       <div className="px-4 pt-5 pb-4 space-y-7 overflow-y-auto">
         <div className="flex items-center justify-between px-2">
-          <Link to="/" aria-label="Girnt Home">
+          <Link to="/" aria-label="BRINX Home">
             <GirntWordmark variant="light-bg" markSize={20} />
           </Link>
           {isMobileDrawer && (

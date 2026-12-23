@@ -84,7 +84,7 @@ export interface MarketplaceTemplateSeed {
   compatibleSymbols: string[];
   tags: string[];
   authorName: string;
-  authorTier: "Girnt Research" | "Researcher" | "Strategist" | "Autonomous Desk";
+  authorTier: "BRINX Research" | "Researcher" | "Strategist" | "Autonomous Desk";
   featured: boolean;
   definition: StrategyDefinition;
 }
@@ -97,8 +97,8 @@ const RAW_TEMPLATES: MarketplaceTemplateSeed[] = [
     primarySymbol: "NVDA",
     compatibleSymbols: ["NVDA", "AMD", "TSLA", "MSFT", "META"],
     tags: ["Robinhood Stock Token", "Bollinger Breakout", "AI Semis"],
-    authorName: "Girnt Quant Desk",
-    authorTier: "Girnt Research",
+    authorName: "BRINX Quant Desk",
+    authorTier: "BRINX Research",
     featured: true,
     definition: {
       name: "NVDA Stock Token Volatility Breakout",
@@ -208,8 +208,8 @@ const RAW_TEMPLATES: MarketplaceTemplateSeed[] = [
     primarySymbol: "HOOD",
     compatibleSymbols: ["HOOD", "COIN", "NVDA", "META", "AAPL"],
     tags: ["Robinhood Stock Token", "Dual EMA", "Fintech Beta"],
-    authorName: "Girnt Quant Desk",
-    authorTier: "Girnt Research",
+    authorName: "BRINX Quant Desk",
+    authorTier: "BRINX Research",
     featured: true,
     definition: {
       name: "HOOD Stock Token Dual-EMA Impulse",
@@ -314,8 +314,8 @@ const RAW_TEMPLATES: MarketplaceTemplateSeed[] = [
     primarySymbol: "TSLA",
     compatibleSymbols: ["TSLA", "AAPL", "AMZN", "GOOGL", "META"],
     tags: ["Robinhood Stock Token", "Mean Reversion", "Oversold Bounce"],
-    authorName: "Girnt Quant Desk",
-    authorTier: "Girnt Research",
+    authorName: "BRINX Quant Desk",
+    authorTier: "BRINX Research",
     featured: true,
     definition: {
       name: "TSLA Stock Token Oversold Reversion",
@@ -415,8 +415,8 @@ const RAW_TEMPLATES: MarketplaceTemplateSeed[] = [
     primarySymbol: "AMD",
     compatibleSymbols: ["AMD", "NVDA", "MSFT", "AAPL", "GOOGL"],
     tags: ["Robinhood Stock Token", "Vol Targeting", "Semiconductors"],
-    authorName: "Girnt Quant Desk",
-    authorTier: "Girnt Research",
+    authorName: "BRINX Quant Desk",
+    authorTier: "BRINX Research",
     featured: false,
     definition: {
       name: "AMD Semiconductor Vol-Targeted Trend",
@@ -518,8 +518,8 @@ const RAW_TEMPLATES: MarketplaceTemplateSeed[] = [
     primarySymbol: "COIN",
     compatibleSymbols: ["COIN", "HOOD", "NVDA", "TSLA", "BTC/USD"],
     tags: ["Robinhood Stock Token", "Crypto Equity Proxy", "EMA Crossover"],
-    authorName: "Girnt Quant Desk",
-    authorTier: "Girnt Research",
+    authorName: "BRINX Quant Desk",
+    authorTier: "BRINX Research",
     featured: false,
     definition: {
       name: "COIN Onchain Beta Momentum",
@@ -611,8 +611,8 @@ const RAW_TEMPLATES: MarketplaceTemplateSeed[] = [
     primarySymbol: "BTC/USD",
     compatibleSymbols: ["BTC/USD", "ETH/USD", "SOL/USD", "LINK/USD", "AVAX/USD"],
     tags: ["24/7 Crypto", "Trend Following", "Causal Next-Open"],
-    authorName: "Girnt Quant Desk",
-    authorTier: "Girnt Research",
+    authorName: "BRINX Quant Desk",
+    authorTier: "BRINX Research",
     featured: true,
     definition: {
       name: "BTC Institutional Dual-EMA & RSI Trend",
@@ -720,8 +720,8 @@ const RAW_TEMPLATES: MarketplaceTemplateSeed[] = [
     primarySymbol: "SOL/USD",
     compatibleSymbols: ["SOL/USD", "AVAX/USD", "ETH/USD", "DOGE/USD", "XRP/USD"],
     tags: ["Volatility Squeeze", "High Beta L1", "4H Intraday"],
-    authorName: "Girnt Quant Desk",
-    authorTier: "Girnt Research",
+    authorName: "BRINX Quant Desk",
+    authorTier: "BRINX Research",
     featured: false,
     definition: {
       name: "SOL Volatility Squeeze Breakout",
@@ -815,8 +815,8 @@ const RAW_TEMPLATES: MarketplaceTemplateSeed[] = [
     primarySymbol: "ETH/USD",
     compatibleSymbols: ["ETH/USD", "BTC/USD", "LINK/USD", "LTC/USD", "SOL/USD"],
     tags: ["Mean Reversion", "4H Liquidity", "RSI + Bollinger"],
-    authorName: "Girnt Quant Desk",
-    authorTier: "Girnt Research",
+    authorName: "BRINX Quant Desk",
+    authorTier: "BRINX Research",
     featured: false,
     definition: {
       name: "ETH 4H Oversold Mean Reversion",
@@ -916,8 +916,8 @@ const RAW_TEMPLATES: MarketplaceTemplateSeed[] = [
     primarySymbol: "QQQ",
     compatibleSymbols: ["QQQ", "SPY", "IWM", "DIA", "MSFT"],
     tags: ["Macro Regime", "Low Turnover", "Index ETF"],
-    authorName: "Girnt Quant Desk",
-    authorTier: "Girnt Research",
+    authorName: "BRINX Quant Desk",
+    authorTier: "BRINX Research",
     featured: true,
     definition: {
       name: "QQQ Macro Regime Compounder",
@@ -1009,8 +1009,8 @@ const RAW_TEMPLATES: MarketplaceTemplateSeed[] = [
     primarySymbol: "SPY",
     compatibleSymbols: ["SPY", "QQQ", "DIA", "IWM", "AAPL"],
     tags: ["Index Pullback", "RSI(7) Dip", "High Win Rate"],
-    authorName: "Girnt Quant Desk",
-    authorTier: "Girnt Research",
+    authorName: "BRINX Quant Desk",
+    authorTier: "BRINX Research",
     featured: false,
     definition: {
       name: "SPY Structural Uptrend Pullback Buyer",

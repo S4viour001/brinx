@@ -1,45 +1,61 @@
 import React from "react";
 
-export const GIRNT_MARK_PATH =
-  "M0 0H1000V380H884.2A402.5 402.5 0 1 0 884.81 618H500V500H1000V1000H0Z";
+export const BRINX_MARK_PATH =
+  "M0 0H1000V300M300 300V700H1000M0 700H1000V1000H0 Z";
 
-export interface GirntMarkProps {
+// Legacy alias for backwards compatibility
+export const GIRNT_MARK_PATH = BRINX_MARK_PATH;
+
+export interface BrinxMarkProps {
   size?: number;
   color?: string;
   className?: string;
 }
 
-export function GirntMark({
+// Legacy alias for consistency
+export type GirntMarkProps = BrinxMarkProps;
+
+export function BrinxMark({
   size = 26,
   color = "currentColor",
   className = "",
-}: GirntMarkProps) {
+}: BrinxMarkProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 1000 1000"
       width={size}
       height={size}
-      fill="none"
+      fill={color}
       aria-hidden="true"
       className={`shrink-0 ${className}`}
     >
-      <path d={GIRNT_MARK_PATH} fill={color} />
+      <g>
+        {/* Angular geometric emblem - overlapping diamond cross */}
+        <polygon points="500,0 1000,500 500,1000 0,500" />
+        <rect x="250" y="250" width="500" height="500" />
+      </g>
     </svg>
   );
 }
 
-export interface GirntWordmarkProps {
+// Legacy alias for backwards compatibility
+export const GirntMark = BrinxMark;
+
+export interface BrinxWordmarkProps {
   markSize?: number;
   variant?: "dark-bg" | "light-bg" | "cobalt";
   className?: string;
 }
 
-export function GirntWordmark({
+// Legacy alias for consistency
+export type GirntWordmarkProps = BrinxWordmarkProps;
+
+export function BrinxWordmark({
   markSize = 26,
   variant = "light-bg",
   className = "",
-}: GirntWordmarkProps) {
+}: BrinxWordmarkProps) {
   const markColor =
     variant === "dark-bg"
       ? "#F4F8FF"
@@ -52,12 +68,15 @@ export function GirntWordmark({
 
   return (
     <span className={`inline-flex items-center gap-2 select-none ${className}`}>
-      <GirntMark size={markSize} color={markColor} />
+      <BrinxMark size={markSize} color={markColor} />
       <span
         className={`text-[21px] font-medium tracking-[-0.04em] leading-none ${textClass}`}
       >
-        girnt
+        BRINX
       </span>
     </span>
   );
 }
+
+// Legacy alias for backwards compatibility
+export const GirntWordmark = BrinxWordmark;

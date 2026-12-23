@@ -320,7 +320,7 @@ export function DocsPage({ apiTab = false }: { apiTab?: boolean }) {
               Technical Documentation
             </div>
             <h1 className="mt-4 text-[clamp(36px,4.4vw,60px)] font-light leading-[1.02] tracking-[-0.045em]">
-              {apiTab ? "Developer API & MCP Reference" : "Girnt Platform Architecture & Methodology"}
+              {apiTab ? "Developer API & MCP Reference" : "BRINX Platform Architecture & Methodology"}
             </h1>
           </div>
           <div className="flex items-center gap-2">
@@ -370,7 +370,7 @@ export function DocsPage({ apiTab = false }: { apiTab?: boolean }) {
                   3. <strong className="text-[#10172B]">Out-of-Sample Separation:</strong> Parameter optimization scores configurations strictly on Training (60%) and Validation (20%) splits while reporting Held-Out Test (20%) results independently.
                 </p>
                 <p>
-                  4. <strong className="text-[#10172B]">Grounded AI Separation:</strong> Girnt Intelligence (backed server-side by OpenAI Responses Structured Outputs) translates natural-language hypotheses and explains verified numbers; it never fabricates prices, candles, or backtest statistics.
+                  4. <strong className="text-[#10172B]">Grounded AI Separation:</strong> BRINX Intelligence (backed server-side by OpenAI Responses Structured Outputs) translates natural-language hypotheses and explains verified numbers; it never fabricates prices, candles, or backtest statistics.
                 </p>
               </div>
             </Panel>
@@ -395,7 +395,7 @@ export function DocsPage({ apiTab = false }: { apiTab?: boolean }) {
                   ["GET", "/api/v1/markets/search?q=NVDA", "Search equities, crypto, & 200+ Stock Tokens"],
                   ["GET", "/api/v1/markets/:assetId", "Detailed quote & corporate actions"],
                   ["GET", "/api/v1/markets/:assetId/candles", "Chronological OHLCV bars"],
-                  ["POST", "/api/v1/strategies/generate", "Girnt Intelligence strategy synthesis"],
+                  ["POST", "/api/v1/strategies/generate", "BRINX Intelligence strategy synthesis"],
                   ["POST", "/api/v1/strategies", "Save versioned strategy definition"],
                   ["POST", "/api/v1/backtests", "Deterministic historical backtest"],
                   ["POST", "/api/v1/optimizations", "Bounded parameter grid search"],
@@ -463,7 +463,7 @@ export function StatusPage() {
             <div className="text-[12px] font-mono text-[#8A94A8]">
               System Telemetry
             </div>
-            <h1 className="mt-4 text-[clamp(36px,4.4vw,60px)] font-light leading-[1.02] tracking-[-0.045em]">Girnt Operational Status</h1>
+            <h1 className="mt-4 text-[clamp(36px,4.4vw,60px)] font-light leading-[1.02] tracking-[-0.045em]">BRINX Operational Status</h1>
           </div>
           <div className="inline-flex items-center gap-2 text-xs font-mono text-[#16A34A]">
             <CheckCircle2 className="w-4 h-4" />
@@ -542,7 +542,7 @@ export function StaticLegalOrChangelogPage({
                 Atom Feed (/feed.xml)
               </a>
               <a
-                href="https://github.com/GirntCompute/girnt/releases"
+                href="https://github.com/BrinxCompute/brinxai/releases"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-8 px-3 bg-[#2449F5] hover:bg-[#1D3DE0] text-[#F4F8FF] rounded-[3px] inline-flex items-center"
@@ -590,7 +590,7 @@ export function StaticLegalOrChangelogPage({
       sections: [
         {
           h: "1. Computational Research Service",
-          p: "Girnt provides software infrastructure for market data visualization, strategy testing, parameter exploration, and mathematical simulation. Girnt is not a broker-dealer, exchange, custodian, or investment adviser.",
+          p: "BRINX provides software infrastructure for market data visualization, strategy testing, parameter exploration, and mathematical simulation. BRINX is not a broker-dealer, exchange, custodian, or investment adviser.",
         },
         {
           h: "2. Non-Custodial Wallet & API Usage",
@@ -604,7 +604,7 @@ export function StaticLegalOrChangelogPage({
       sections: [
         {
           h: "1. Data Collected",
-          p: "Girnt stores verified wallet addresses, user-saved strategy definitions, compute job inputs and results, payment transaction hashes, and aggregate product funnel events protected by Supabase Row Level Security.",
+          p: "BRINX stores verified wallet addresses, user-saved strategy definitions, compute job inputs and results, payment transaction hashes, and aggregate product funnel events protected by Supabase Row Level Security.",
         },
         {
           h: "2. External Processing Providers",
@@ -622,7 +622,7 @@ export function StaticLegalOrChangelogPage({
         },
         {
           h: "2. No Execution or Profit Guarantees",
-          p: "Girnt does not execute live brokerage orders, manage user capital, or guarantee profitable strategies. Users are solely responsible for independent verification before risking capital in any financial market.",
+          p: "BRINX does not execute live brokerage orders, manage user capital, or guarantee profitable strategies. Users are solely responsible for independent verification before risking capital in any financial market.",
         },
       ],
     },
@@ -656,7 +656,7 @@ export function PlannedModulePage({
     marketplace: {
       title: "Strategy Marketplace",
       summary:
-        "Planned module for publishing validated Girnt StrategyDefinitions with transparent out-of-sample metrics and automated creator/compute revenue splits. Arbitrary untrusted code execution remains prohibited until dedicated sandbox isolation is active.",
+        "Planned module for publishing validated BRINX StrategyDefinitions with transparent out-of-sample metrics and automated creator/compute revenue splits. Arbitrary untrusted code execution remains prohibited until dedicated sandbox isolation is active.",
     },
     arena: {
       title: "Quantitative Research Arena",

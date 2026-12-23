@@ -43,7 +43,7 @@ export interface MarketplaceStrategyListItem {
   tags: string[];
   authorName: string;
   authorAddress: string | null;
-  authorTier: "Girnt Research" | "Researcher" | "Strategist" | "Autonomous Desk";
+  authorTier: "BRINX Research" | "Researcher" | "Strategist" | "Autonomous Desk";
   definition: StrategyDefinition;
   definitionHash: string;
   entrySummary: string[];
@@ -439,7 +439,7 @@ export async function publishCommunityMarketplaceStrategy(params: {
   const walletAddr = await resolveOwnerWalletAddress(params.auth, params.repo);
   if (!walletAddr) {
     throw new Error(
-      "INSUFFICIENT_HOLDER_TIER: Connect a Robinhood Chain wallet holding at least 250,000 $GRNT (Researcher tier) to publish strategies to the public Marketplace."
+      "INSUFFICIENT_HOLDER_TIER: Connect a Robinhood Chain wallet holding at least 250,000 $BRNX (Researcher tier) to publish strategies to the public Marketplace."
     );
   }
 
@@ -451,7 +451,7 @@ export async function publishCommunityMarketplaceStrategy(params: {
 
   if (holderStatus.tier.id === "observer") {
     throw new Error(
-      `INSUFFICIENT_HOLDER_TIER: Publishing verified strategies to the Girnt Marketplace requires Researcher tier (250,000 $GRNT) or above. Current balance: ${holderStatus.balanceFormatted} (${holderStatus.tier.name}).`
+      `INSUFFICIENT_HOLDER_TIER: Publishing verified strategies to the BRINX Marketplace requires Researcher tier (250,000 $BRNX) or above. Current balance: ${holderStatus.balanceFormatted} (${holderStatus.tier.name}).`
     );
   }
 

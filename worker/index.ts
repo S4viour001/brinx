@@ -72,7 +72,7 @@ export default {
     }
 
     if (request.method === "GET" || request.method === "HEAD") {
-      const origin = "https://girnt.com";
+      const origin = "https://brinx.lol";
       if (pathname === "/feed.xml" || pathname === "/atom.xml") {
         return discoveryResponse(
           buildAtomFeedXml(origin),

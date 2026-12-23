@@ -103,7 +103,7 @@ export function buildWalletAuthMessage(params: {
     `${params.domain} wants you to sign in with your Ethereum account:`,
     params.address,
     "",
-    "Sign in to Girnt Computational Trading Infrastructure. This signature verifies wallet ownership and never grants custody or spending permissions.",
+    "Sign in to BRINX Computational Trading Infrastructure. This signature verifies wallet ownership and never grants custody or spending permissions.",
     "",
     `URI: ${params.uri}`,
     "Version: 1",

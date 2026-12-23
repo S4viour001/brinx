@@ -66,7 +66,7 @@ interface MarketplaceStrategyItem {
   tags: string[];
   authorName: string;
   authorAddress: string | null;
-  authorTier: "Girnt Research" | "Researcher" | "Strategist" | "Autonomous Desk";
+  authorTier: "BRINX Research" | "Researcher" | "Strategist" | "Autonomous Desk";
   definition: StrategyDefinition;
   definitionHash: string;
   entrySummary: string[];
@@ -313,7 +313,7 @@ export function MarketplacePage() {
       setPubError(
         err instanceof Error
           ? err.message
-          : "Sign in with a wallet holding 250,000+ $GRNT to publish."
+          : "Sign in with a wallet holding 250,000+ $BRNX to publish."
       );
     } finally {
       setPubBusy(false);
@@ -348,7 +348,7 @@ export function MarketplacePage() {
               }}
             >
               <Upload className="w-3.5 h-3.5 mr-1.5" />
-              Publish Strategy (250K+ $GRNT)
+              Publish Strategy (250K+ $BRNX)
             </Button>
             <Button onClick={() => navigate("/app/lab")}>
               <FlaskConical className="w-3.5 h-3.5 mr-1.5" />
@@ -376,7 +376,7 @@ export function MarketplacePage() {
           />
           <MetricTile
             label="Creator Publishing"
-            value="250K+ $GRNT"
+            value="250K+ $BRNX"
             subValue="Researcher tier & above"
           />
         </div>
@@ -925,12 +925,12 @@ export function MarketplacePage() {
             </div>
 
             <p className="text-xs text-[#657187] leading-relaxed">
-              Girnt automatically verifies your active Strategy Lab schema ({activeStrategy.name}) on 250 live historical bars, computes its SHA-256 hash and Held-Out OOS return, and stamps your verified $GRNT holder tier badge.
+              BRINX automatically verifies your active Strategy Lab schema ({activeStrategy.name}) on 250 live historical bars, computes its SHA-256 hash and Held-Out OOS return, and stamps your verified $BRNX holder tier badge.
             </p>
 
             {!sessionToken && (
               <div className="p-3 bg-[#F5F7FC] border border-[#E4E9F2] rounded-[3px] text-xs text-[#10172B]">
-                Connect and sign in with your Robinhood Chain wallet in the workspace header first, or acquire $GRNT ({TOKEN_CA.slice(0, 10)}...) on{" "}
+                Connect and sign in with your Robinhood Chain wallet in the workspace header first, or acquire $BRNX ({TOKEN_CA.slice(0, 10)}...) on{" "}
                 <a
                   href={getBuyOnPonsUrl(TOKEN_CA)}
                   target="_blank"

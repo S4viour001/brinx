@@ -218,7 +218,7 @@ export function createWorkerApp() {
     ]);
 
     return okJson(c, {
-      service: "Girnt Computational Trading Infrastructure",
+      service: "BRINX Computational Trading Infrastructure",
       version: "1.1.0",
       storageMode: repo.mode,
       marketStatus,

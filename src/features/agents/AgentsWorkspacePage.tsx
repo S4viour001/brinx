@@ -163,7 +163,7 @@ export function AgentsWorkspacePage() {
                 {issuedSecretOnce}
               </div>
               <p className="text-[11px] text-[#C4E4F9]/75">
-                Store this secret immediately. Girnt stores only its SHA-256 digest and prefix in the database.
+                Store this secret immediately. BRINX stores only its SHA-256 digest and prefix in the database.
               </p>
             </div>
           )}

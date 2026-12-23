@@ -88,7 +88,7 @@ export function TokenPage() {
                   </div>
                   {liveWalletTierQuery.data.nextTier && (
                     <span className="font-mono text-[12px] text-[#2449F5]">
-                      +{liveWalletTierQuery.data.nextTier.tokensNeeded.toLocaleString("en-US")} GRNT to{" "}
+                      +{liveWalletTierQuery.data.nextTier.tokensNeeded.toLocaleString("en-US")} BRNX to{" "}
                       {liveWalletTierQuery.data.nextTier.name}
                     </span>
                   )}

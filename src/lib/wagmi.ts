@@ -20,7 +20,7 @@ const connectors = wcProjectId
         },
       ],
       {
-        appName: "Girnt",
+        appName: "BRINX",
         projectId: wcProjectId,
       }
     )

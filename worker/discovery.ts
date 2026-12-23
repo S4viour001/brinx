@@ -2,7 +2,6 @@ import { GIRNT_RELEASES } from "../src/lib/releases";
 import {
   EXPLORER_TOKEN_BASE_URL,
   LAUNCHPAD_BASE_URL,
-  TOKEN_CA,
   TOKEN_CHAIN_ID,
   TOKEN_CHAIN_NAME,
   TOKEN_TICKER,
@@ -17,7 +16,7 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
-export function buildAtomFeedXml(baseUrl = "https://girnt.com"): string {
+export function buildAtomFeedXml(baseUrl = "https://brinx.lol"): string {
   const updated = GIRNT_RELEASES[0]?.publishedIso ?? "2026-12-18T17:00:00Z";
   const entries = GIRNT_RELEASES.map((rel) => {
     const entryUrl = `${baseUrl}/changelog#${rel.tag}`;
@@ -36,7 +35,7 @@ export function buildAtomFeedXml(baseUrl = "https://girnt.com"): string {
       `    <link href="${escapeXml(rel.githubUrl)}" rel="related" type="text/html" />`,
       `    <published>${escapeXml(rel.publishedIso)}</published>`,
       `    <updated>${escapeXml(rel.publishedIso)}</updated>`,
-      "    <author><name>Girnt</name><uri>https://girnt.com</uri></author>",
+      "    <author><name>BRINX</name><uri>https://brinx.lol</uri></author>",
       `    <summary>${escapeXml(rel.summary)}</summary>`,
       `    <content type="html">${escapeXml(contentHtml)}</content>`,
       "  </entry>",
@@ -47,13 +46,13 @@ export function buildAtomFeedXml(baseUrl = "https://girnt.com"): string {
     '<?xml version="1.0" encoding="utf-8"?>',
     '<feed xmlns="http://www.w3.org/2005/Atom">',
     `  <id>${escapeXml(baseUrl)}/feed.xml</id>`,
-    "  <title>Girnt Changelog</title>",
+    "  <title>BRINX Changelog</title>",
     "  <subtitle>Computational trading infrastructure releases and onchain updates on Robinhood Chain.</subtitle>",
     `  <link href="${escapeXml(baseUrl)}/feed.xml" rel="self" type="application/atom+xml" />`,
     `  <link href="${escapeXml(baseUrl)}/changelog" rel="alternate" type="text/html" />`,
     `  <updated>${escapeXml(updated)}</updated>`,
     "  <author>",
-    "    <name>Girnt</name>",
+    "    <name>BRINX</name>",
     `    <uri>${escapeXml(baseUrl)}</uri>`,
     "  </author>",
     entries,
@@ -62,24 +61,24 @@ export function buildAtomFeedXml(baseUrl = "https://girnt.com"): string {
   ].join("\n");
 }
 
-export function buildLlmsTxt(baseUrl = "https://girnt.com", ca = TOKEN_CA): string {
-  const cleanCa = ca || TOKEN_CA;
+export function buildLlmsTxt(baseUrl = "https://brinx.lol", ca = ""): string {
+  const cleanCa = ca;
   return [
-    "# Girnt",
+    "# BRINX",
     "",
     "> Computational trading infrastructure for humans and autonomous agents on Robinhood Chain.",
     "",
-    "Girnt turns plain-English or structured trading hypotheses into validated AST strategy definitions, runs causal next-open historical backtests, executes bounded out-of-sample parameter sweeps, and models multi-asset tail risk via seeded Cholesky Monte Carlo simulations.",
+    "BRINX turns plain-English or structured trading hypotheses into validated AST strategy definitions, runs causal next-open historical backtests, executes bounded out-of-sample parameter swaps, and models multi-asset tail risk via seeded Cholesky Monte Carlo simulations.",
     "",
     "## Canonical Identity & Onchain Verification",
     `- Website: ${baseUrl}`,
-    "- GitHub Repository: https://github.com/GirntCompute/girnt",
-    "- X (Twitter): https://x.com/GirntAI",
+    "- GitHub Repository: https://github.com/BrinxCompute/brinxai",
+    "- X (Twitter): https://x.com/Brinx_AI",
     `- Network: ${TOKEN_CHAIN_NAME} (Chain ID ${TOKEN_CHAIN_ID}, CAIP-2 eip155:${TOKEN_CHAIN_ID})`,
-    `- Token (${TOKEN_TICKER}): ${cleanCa}`,
-    `- CAIP-10 Identifier: eip155:${TOKEN_CHAIN_ID}:${cleanCa}`,
-    `- Blockscout Explorer: ${EXPLORER_TOKEN_BASE_URL}${cleanCa}`,
-    `- Pons Launchpad: ${LAUNCHPAD_BASE_URL}${cleanCa}`,
+    `- Token (${TOKEN_TICKER}): ${cleanCa || "Not yet configured (BRNX launch pending)"}`,
+    `- CAIP-10 Identifier: eip155:${TOKEN_CHAIN_ID}:${cleanCa || "Not yet configured"}`,
+    `- Blockscout Explorer: ${cleanCa ? EXPLORER_TOKEN_BASE_URL + cleanCa : "Not yet configured"}`,
+    `- Pons Launchpad: ${cleanCa ? LAUNCHPAD_BASE_URL + cleanCa : "Not yet configured"}`,
     "",
     "## Machine-Readable Discovery",
     `- Strategy Marketplace: ${baseUrl}/marketplace`,
@@ -92,7 +91,7 @@ export function buildLlmsTxt(baseUrl = "https://girnt.com", ca = TOKEN_CA): stri
     "",
     "## Core Packages (MIT Open Source)",
     "- `@girnt/strategy-schema`: Allowlisted indicator and rule AST, Zod validation, and canonical SHA-256 strategy hash.",
-    "- `@girnt/quant-engine`: Causal technical indicators, next-open backtester, chronological splits, grid optimizer, and correlated Monte Carlo.",
+    "- `@girnt/quant-engine`: Causal technical indicators, next-open backtester, chronological splits, grid optimizer, and seeded Cholesky Monte Carlo.",
     "- `@girnt/sdk`: Typed TypeScript client and Model Context Protocol stdio adapter.",
     "",
     "## $GRNT Non-Custodial Holder Tiers (Robinhood Chain 4663)",
@@ -104,7 +103,7 @@ export function buildLlmsTxt(baseUrl = "https://girnt.com", ca = TOKEN_CA): stri
   ].join("\n");
 }
 
-export function buildRobotsTxt(baseUrl = "https://girnt.com"): string {
+export function buildRobotsTxt(baseUrl = "https://brinx.lol"): string {
   return [
     "User-agent: *",
     "Allow: /",
@@ -117,7 +116,7 @@ export function buildRobotsTxt(baseUrl = "https://girnt.com"): string {
   ].join("\n");
 }
 
-export function buildSitemapXml(baseUrl = "https://girnt.com"): string {
+export function buildSitemapXml(baseUrl = "https://brinx.lol"): string {
   const lastmod = GIRNT_RELEASES[0]?.date ?? "2026-12-18";
   const routes = [
     { path: "/", priority: "1.0" },
@@ -152,10 +151,10 @@ export function buildSitemapXml(baseUrl = "https://girnt.com"): string {
   ].join("\n");
 }
 
-export function buildSecurityTxt(baseUrl = "https://girnt.com"): string {
+export function buildSecurityTxt(baseUrl = "https://brinx.lol"): string {
   return [
-    "Contact: https://github.com/GirntCompute/girnt/issues",
-    "Contact: https://x.com/GirntAI",
+    "Contact: https://github.com/BrinxCompute/brinxai/issues",
+    "Contact: https://x.com/Brinx_AI",
     "Expires: 2027-12-31T23:59:59.000Z",
     "Preferred-Languages: en",
     `Canonical: ${baseUrl}/.well-known/security.txt`,

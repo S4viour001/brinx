@@ -1,28 +1,28 @@
-export function buildOpenApiSpec(baseUrl = "https://girnt.com") {
+export function buildOpenApiSpec(baseUrl = "https://brinx.lol") {
   return {
     openapi: "3.1.0",
     info: {
-      title: "Girnt Computational Trading Infrastructure API",
+      title: "BRINX Computational Trading Infrastructure API",
       version: "1.1.0",
       description:
         "Unified REST API for financial market telemetry, Strategy Marketplace verified templates, natural-language strategy synthesis, deterministic quantitative backtesting, parameter optimization, Monte Carlo simulation, onchain $GRNT holder tier verification, and USDG compute authorization on Robinhood Chain (Chain ID 4663).",
       contact: {
-        name: "Girnt",
-        url: "https://girnt.com",
+        name: "BRINX",
+        url: "https://brinx.lol",
       },
       license: {
         name: "MIT",
-        url: "https://github.com/GirntCompute/girnt/blob/main/LICENSE",
+        url: "https://github.com/BrinxCompute/brinxai/blob/main/LICENSE",
       },
     },
     externalDocs: {
-      description: "Girnt Open Source Repository & Changelog",
-      url: "https://github.com/GirntCompute/girnt",
+      description: "BRINX Open Source Repository & Changelog",
+      url: "https://github.com/BrinxCompute/brinxai",
     },
     servers: [
       {
         url: baseUrl,
-        description: "Girnt Production & Edge Runtime",
+        description: "BRINX Production & Edge Runtime",
       },
     ],
     components: {

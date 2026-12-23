@@ -13,11 +13,15 @@ import type { WorkerEnv } from "../worker/types";
 
 const app = createWorkerApp();
 
+// Test-only token contract address for balance verification tests
+// Never uses the real Girnt or BRNX contract addresses
+const TEST_TOKEN_CA = "0x0000000000000000000000000000000000000001" as `0x${string}`;
+
 const TEST_ENV: WorkerEnv = {
   SESSION_SIGNING_SECRET: "test_secret_marketplace_v1_1_key",
   ROBINHOOD_CHAIN_ID: "4663",
   ROBINHOOD_MAINNET_RPC_URL: "http://mock-rpc.local",
-  TOKEN_CA: "0x5da02dc452ec690b6f96e14acc84f754c25fd97f",
+  TOKEN_CA: TEST_TOKEN_CA,
 };
 
 function makeCandles(count = 120) {
@@ -248,4 +252,78 @@ describe("Strategy Marketplace (v1.1.0)", () => {
     expect(listJson.result.tools.some((t) => t.name === "run_marketplace_backtest")).toBe(true);
     expect(listJson.result.tools.some((t) => t.name === "get_holder_tier")).toBe(true);
   });
+
+  it("rejects marketplace publish when TOKEN_CA is empty (pre-launch state)", async () => {
+    // With empty TOKEN_CA, getActiveGrntContract() returns ""
+    // readOnchainGrntBalance() returns {rawWei: "0", balanceGrnt: 0} early (no RPC call)
+    // getWalletHolderStatus() returns 0 GRNT -> observer tier
+    const emptyCaEnv = { ...TEST_ENV, TOKEN_CA: "" };
+
+    // Use a pre-signed-in token (simulating authenticated user in observer tier)
+    const origFetch = globalThis.fetch;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      return origFetch(input as never, init);
+    });
+
+    const tokenObserver = await signInTestWallet(
+      "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d"
+    );
+
+    const blockedRes = await app.request(
+      "http://localhost/api/v1/marketplace/publish",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${tokenObserver}`,
+        },
+        body: JSON.stringify({
+          definition: createStarterStrategy("NVDA"),
+          regime: "stock_token_alpha",
+          assetClass: "stock_token",
+          candles: makeCandles(120),
+        }),
+      },
+      emptyCaEnv
+    );
+
+    // With empty TOKEN_CA, balance is 0 GRNT (no RPC call possible)
+    // Observer tier requires 0 GRNT but has limited capabilities
+    // The test verifies that with unconfigured TOKEN_CA, no elevated privileges are granted
+    expect(blockedRes.status).toBe(403);
+    const blockedJson = (await blockedRes.json()) as { error: { code: string } };
+    expect(blockedJson.error.code).toBe("INSUFFICIENT_HOLDER_TIER");
+  }, 15000);
+
+  it("rejects marketplace publish when TOKEN_CA is malformed (not 40-hex chars)", async () => {
+    // With malformed TOKEN_CA (e.g., "0xinvalid"), getActiveGrntContract() returns ""
+    // Same behavior as empty TOKEN_CA - balance resolves to 0 GRNT, observer tier
+    const malformedCaEnv = { ...TEST_ENV, TOKEN_CA: "0xinvalid" };
+
+    const tokenObserver = await signInTestWallet(
+      "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d"
+    );
+
+    const blockedRes = await app.request(
+      "http://localhost/api/v1/marketplace/publish",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${tokenObserver}`,
+        },
+        body: JSON.stringify({
+          definition: createStarterStrategy("NVDA"),
+          regime: "stock_token_alpha",
+          assetClass: "stock_token",
+          candles: makeCandles(120),
+        }),
+      },
+      malformedCaEnv
+    );
+
+    expect(blockedRes.status).toBe(403);
+    const blockedJson = (await blockedRes.json()) as { error: { code: string } };
+    expect(blockedJson.error.code).toBe("INSUFFICIENT_HOLDER_TIER");
+  }, 15000);
 });
